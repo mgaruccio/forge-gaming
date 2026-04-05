@@ -1,0 +1,8 @@
+{
+  "name": "forge-gaming",
+  "description": "Skills for enhancing and managing PC games on Linux — ReShade post-processing, Proton compatibility, and visual enhancement workflows.",
+  "version": "1.0.0",
+  "author": { "name": "Mike" },
+  "license": "MIT",
+  "keywords": ["gaming", "reshade", "proton", "linux", "steam", "shaders", "visual-enhancement"]
+}
