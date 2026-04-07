@@ -8,7 +8,7 @@ Claude Code plugin for Linux gaming skills.
 
 ## Skills
 
-- `enhancing-game-visuals` — ReShade installation, configuration, and shader recommendations for Steam/Proton games
+- `enhancing-game-visuals` — ReShade (DX games) and vkBasalt (Vulkan games) post-processing for Steam/Proton games, with hardware-aware research and shader recommendations
 
 ## Conventions
 

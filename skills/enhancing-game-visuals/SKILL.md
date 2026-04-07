@@ -43,9 +43,27 @@ find "<game dir>" -name "*.exe" -not -path "*/redist/*" -not -path "*/prereq/*"
 
 ### Phase 2: Research the Game
 
-Web search for game-specific information: art style and rendering approach (photorealistic, cel-shaded, stylized), graphics API (PCGamingWiki), known Proton issues (ProtonDB), existing ReShade presets (Nexus Mods), and anti-cheat or DLL compatibility concerns.
+**Detect hardware first:**
+```bash
+lspci | grep -iE 'VGA|3D|Display'
+cat /proc/cpuinfo | grep "model name" | head -1
+```
 
-Collect findings to inform shader recommendations in Phase 6.
+**Research the game with hardware context.** Run these searches:
+
+1. **PCGamingWiki** — graphics API (Vulkan/DX11/DX12), known issues, config file locations
+2. **ProtonDB** (`protondb.com/app/<appid>`) — Linux-specific issues, working Proton versions, required workarounds for this hardware
+3. **Game + Linux + GPU** (e.g., "Doom Dark Ages Linux Proton RTX 5080") — driver-specific bugs, DLSS/FSR issues, performance problems
+4. **Game + visual enhancement** — existing ReShade/vkBasalt presets (Nexus Mods), art style analysis, rendering approach (photorealistic, cel-shaded, stylized)
+5. **Anti-cheat / DLL compatibility** — whether the game blocks DLL injection or post-processing layers
+
+**Key things to identify:**
+- Graphics API determines the approach: **DX9/DX10/DX11/DX12 → ReShade** (DLL injection via reshade-linux.sh), **Vulkan → vkBasalt** (native Vulkan layer with ReShade FX shaders)
+- Known Linux/Proton bugs for this GPU (e.g., DLSS Ray Reconstruction + Variable Rate Shading conflicts, HDR breakage)
+- Proton version recommendations and required launch flags
+- Whether path tracing, ray tracing, or specific denoiser options have known issues under Proton
+
+Collect findings to inform shader recommendations in Phase 6 and present any Linux-specific gotchas in Phase 7.
 
 ### Phase 3: Install ReShade
 
