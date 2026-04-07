@@ -6,7 +6,7 @@ A Claude Code plugin for Linux gaming workflows.
 
 | Skill | Description |
 |-------|-------------|
-| `enhancing-game-visuals` | Install and configure ReShade for Steam games on Linux (Proton/DXVK/VKD3D) with game-specific shader recommendations |
+| `enhancing-game-visuals` | ReShade (DX games) and vkBasalt (Vulkan games) post-processing for Steam/Proton with hardware-aware research and shader recommendations |
 
 ## Installation
 
